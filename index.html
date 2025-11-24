@@ -1,0 +1,935 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Peter De Magistris - Data Analyst e Digital Professional. Esperto in analisi dati, gestione operativa e trasformazione digitale. Competente, affidabile e tempestivo.">
+    <meta name="keywords" content="data analyst, digital professional, analisi dati, AI, business intelligence, gestione operativa, consulente digitale">
+    <meta name="author" content="Peter De Magistris">
+    <title>Peter De Magistris | Data Analyst & Digital Professional</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css" />
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary-color: #8B0000;
+            --secondary-color: #5C0000;
+            --accent-color: #A52A2A;
+            --dark-bg: #2D0000;
+            --light-bg: #FFF5F5;
+            --text-dark: #1E293B;
+            --text-light: #64748B;
+            --white: #FFFFFF;
+            --gradient: linear-gradient(135deg, #8B0000 0%, #DC143C 100%);
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            line-height: 1.6;
+            color: var(--text-dark);
+            background-color: var(--white);
+        }
+
+        h1, h2, h3 {
+            font-family: 'Space Grotesk', sans-serif;
+            font-weight: 700;
+        }
+
+        /* Header/Hero Section */
+        .hero {
+            background: var(--gradient);
+            color: var(--white);
+            padding: 80px 20px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 500px;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml,<svg width="100" height="100" xmlns="http://www.w3.org/2000/svg"><defs><pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M 40 0 L 0 0 0 40" fill="none" stroke="rgba(255,255,255,0.1)" stroke-width="1"/></pattern></defs><rect width="100" height="100" fill="url(%23grid)"/></svg>');
+            opacity: 0.3;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 1;
+            max-width: 1100px;
+            margin: 0 auto;
+            display: flex;
+            align-items: center;
+            gap: 60px;
+        }
+
+        .hero-text {
+            flex: 1;
+            text-align: left;
+        }
+
+        .hero-image {
+            flex: 0 0 300px;
+        }
+
+        .profile-image {
+            width: 300px;
+            height: 300px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 8px solid rgba(255, 255, 255, 0.3);
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            animation: fadeInRight 0.8s ease;
+        }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            margin-bottom: 15px;
+            animation: fadeInUp 0.8s ease;
+        }
+
+        .hero .subtitle {
+            font-size: 1.5rem;
+            margin-bottom: 10px;
+            font-weight: 300;
+            animation: fadeInUp 0.8s ease 0.2s both;
+        }
+
+        .hero .tagline {
+            font-size: 1.1rem;
+            opacity: 0.9;
+            animation: fadeInUp 0.8s ease 0.4s both;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeInRight {
+            from {
+                opacity: 0;
+                transform: translateX(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        /* Navigation */
+        nav {
+            background: var(--white);
+            padding: 15px 20px;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        nav ul {
+            list-style: none;
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        nav li {
+            margin: 0 20px;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: var(--text-dark);
+            font-weight: 600;
+            transition: color 0.3s;
+            font-size: 0.95rem;
+        }
+
+        nav a:hover {
+            color: var(--primary-color);
+        }
+
+        /* Container */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Sections */
+        section {
+            padding: 80px 20px;
+        }
+
+        section:nth-child(even) {
+            background-color: var(--light-bg);
+        }
+
+        .section-title {
+            font-size: 2.5rem;
+            margin-bottom: 50px;
+            text-align: center;
+            color: var(--secondary-color);
+            position: relative;
+        }
+
+        .section-title::after {
+            content: '';
+            display: block;
+            width: 80px;
+            height: 4px;
+            background: var(--gradient);
+            margin: 20px auto 0;
+            border-radius: 2px;
+        }
+
+        /* About Section */
+        .about-content {
+            max-width: 900px;
+            margin: 0 auto;
+            text-align: center;
+        }
+
+        .about-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 30px;
+            margin-top: 50px;
+        }
+
+        .skill-card {
+            background: var(--white);
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+            transition: transform 0.3s, box-shadow 0.3s;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .skill-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.8), transparent);
+            transition: left 0.5s ease;
+        }
+
+        .skill-card:hover::before {
+            left: 100%;
+        }
+
+        .skill-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 30px rgba(139, 0, 0, 0.2);
+        }
+
+        .skill-card h3 {
+            color: var(--primary-color);
+            margin-bottom: 15px;
+            font-size: 1.3rem;
+        }
+
+        .skill-card p {
+            color: var(--text-light);
+            font-size: 0.95rem;
+        }
+
+        /* Experience Section */
+        .timeline-wrapper {
+            position: relative;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 60px;
+        }
+
+        .timeline-container {
+            overflow: hidden;
+            position: relative;
+        }
+
+        .timeline {
+            display: flex;
+            gap: 40px;
+            transition: transform 0.5s ease;
+            padding: 20px 0;
+        }
+
+        .timeline::before {
+            display: none;
+        }
+
+        .timeline-item {
+            flex: 0 0 400px;
+            margin-bottom: 0;
+            position: relative;
+        }
+
+        .timeline-content {
+            background: var(--white);
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+            width: 100%;
+            position: relative;
+            overflow: hidden;
+            height: 100%;
+        }
+
+        .timeline-content::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.8), transparent);
+            transition: left 0.5s ease;
+        }
+
+        .timeline-content:hover::before {
+            left: 100%;
+        }
+
+        .timeline-content:hover {
+            box-shadow: 0 8px 30px rgba(139, 0, 0, 0.2);
+        }
+
+        .timeline-item:nth-child(odd) .timeline-content {
+            margin-left: 0;
+        }
+
+        .timeline-content h3 {
+            color: var(--secondary-color);
+            margin-bottom: 10px;
+            font-size: 1.4rem;
+        }
+
+        .timeline-content .period {
+            color: var(--accent-color);
+            font-weight: 600;
+            margin-bottom: 15px;
+            display: block;
+        }
+
+        .timeline-content ul {
+            margin-left: 20px;
+            color: var(--text-light);
+        }
+
+        .timeline-content ul li {
+            margin-bottom: 8px;
+            font-size: 0.95rem;
+        }
+
+        .timeline-dot {
+            display: none;
+        }
+
+        .timeline-nav {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            background: var(--gradient);
+            color: var(--white);
+            border: none;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            font-size: 1.5rem;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 4px 15px rgba(139, 0, 0, 0.3);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            z-index: 10;
+        }
+
+        .timeline-nav:hover {
+            transform: translateY(-50%) scale(1.1);
+            box-shadow: 0 6px 20px rgba(139, 0, 0, 0.4);
+        }
+
+        .timeline-nav:active {
+            transform: translateY(-50%) scale(0.95);
+        }
+
+        .timeline-nav.prev {
+            left: 0;
+        }
+
+        .timeline-nav.next {
+            right: 0;
+        }
+
+        .timeline-nav:disabled {
+            opacity: 0.3;
+            cursor: not-allowed;
+        }
+
+        .timeline-nav:disabled:hover {
+            transform: translateY(-50%) scale(1);
+        }
+
+        /* Certifications */
+        .certifications {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+            max-width: 900px;
+            margin: 40px auto 0;
+        }
+
+        .cert-item {
+            background: var(--white);
+            padding: 20px;
+            border-radius: 8px;
+            border-left: 4px solid var(--accent-color);
+            box-shadow: 0 2px 10px rgba(0,0,0,0.06);
+            transition: transform 0.3s ease, box-shadow 0.3s ease, border-left-width 0.3s ease;
+            cursor: pointer;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .cert-item::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.8), transparent);
+            transition: left 0.5s ease;
+        }
+
+        .cert-item:hover::before {
+            left: 100%;
+        }
+
+        .cert-item:hover {
+            transform: translateX(8px);
+            box-shadow: 0 4px 20px rgba(139, 0, 0, 0.2);
+            border-left-width: 6px;
+        }
+
+        .cert-item h4 {
+            color: var(--secondary-color);
+            margin-bottom: 8px;
+        }
+
+        .cert-item p {
+            color: var(--text-light);
+            font-size: 0.9rem;
+        }
+
+        /* Contact Section */
+        .contact-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 40px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .contact-card {
+            background: var(--white);
+            padding: 40px;
+            border-radius: 12px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+            text-align: center;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            cursor: pointer;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .contact-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.8), transparent);
+            transition: left 0.5s ease;
+        }
+
+        .contact-card:hover::before {
+            left: 100%;
+        }
+
+        .contact-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 12px 40px rgba(139, 0, 0, 0.25);
+        }
+
+        .contact-card:hover .contact-icon {
+            transform: scale(1.1) rotate(5deg);
+        }
+
+        .contact-icon {
+            width: 60px;
+            height: 60px;
+            background: var(--gradient);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 20px;
+            font-size: 1.8rem;
+            color: var(--white);
+            transition: transform 0.3s ease;
+        }
+
+        .contact-card h3 {
+            margin-bottom: 15px;
+            color: var(--secondary-color);
+        }
+
+        .contact-card a {
+            color: var(--primary-color);
+            text-decoration: none;
+            font-weight: 600;
+            transition: color 0.3s;
+        }
+
+        .contact-card a:hover {
+            color: var(--accent-color);
+        }
+
+        /* Map Section */
+        .map-container {
+            max-width: 900px;
+            margin: 40px auto 0;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 8px 30px rgba(0,0,0,0.12);
+            height: 450px;
+        }
+
+        #map {
+            width: 100%;
+            height: 100%;
+        }
+
+        /* Footer */
+        footer {
+            background: var(--dark-bg);
+            color: var(--white);
+            text-align: center;
+            padding: 30px 20px;
+        }
+
+        footer p {
+            opacity: 0.8;
+            font-size: 0.9rem;
+        }
+
+        /* Responsive */
+        @media (max-width: 1024px) {
+            .contact-grid {
+                grid-template-columns: 1fr;
+                max-width: 500px;
+            }
+
+            .about-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+
+            .hero .subtitle {
+                font-size: 1.2rem;
+            }
+
+            .hero-content {
+                flex-direction: column;
+                text-align: center;
+                gap: 30px;
+            }
+
+            .hero-text {
+                text-align: center;
+            }
+
+            .hero-image {
+                flex: 0 0 200px;
+            }
+
+            .profile-image {
+                width: 200px;
+                height: 200px;
+            }
+
+            .section-title {
+                font-size: 2rem;
+            }
+
+            .about-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .timeline-wrapper {
+                padding: 0 50px;
+            }
+
+            .timeline-item {
+                flex: 0 0 350px;
+            }
+
+            .timeline-nav {
+                width: 40px;
+                height: 40px;
+                font-size: 1.2rem;
+            }
+
+            .timeline::before {
+                left: 20px;
+            }
+
+            .timeline-content {
+                width: calc(100% - 60px);
+                margin-left: 60px !important;
+            }
+
+            .timeline-dot {
+                left: 20px;
+            }
+
+            nav ul {
+                flex-direction: column;
+                align-items: center;
+            }
+
+            nav li {
+                margin: 10px 0;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .hero {
+                padding: 60px 20px;
+            }
+
+            .hero h1 {
+                font-size: 2rem;
+            }
+
+            .hero .subtitle {
+                font-size: 1rem;
+            }
+
+            .hero .tagline {
+                font-size: 0.95rem;
+            }
+
+            .profile-image {
+                width: 150px;
+                height: 150px;
+            }
+
+            section {
+                padding: 60px 20px;
+            }
+
+            .section-title {
+                font-size: 1.75rem;
+            }
+
+            .skill-card, .contact-card {
+                padding: 25px;
+            }
+
+            .timeline-content {
+                padding: 20px;
+            }
+
+            .contact-icon {
+                width: 50px;
+                height: 50px;
+                font-size: 1.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Hero Section -->
+    <header class="hero">
+        <div class="hero-content">
+            <div class="hero-text">
+                <h1>Peter De Magistris</h1>
+                <p class="subtitle">Data Analyst & Digital Professional</p>
+                <p class="tagline">Competente | Affidabile | Tempestivo</p>
+            </div>
+            <div class="hero-image">
+                <img src="./profile.png" alt="Peter De Magistris - Data Analyst" class="profile-image">
+            </div>
+        </div>
+    </header>
+
+    <!-- Navigation -->
+    <nav>
+        <ul>
+            <li><a href="#presentazione">Chi Sono</a></li>
+            <li><a href="#esperienza">Esperienza</a></li>
+            <li><a href="#contatti">Contatti</a></li>
+            <li><a href="#posizione">Posizione</a></li>
+        </ul>
+    </nav>
+
+    <!-- About Section -->
+    <section id="presentazione">
+        <div class="container">
+            <h2 class="section-title">Professionista Digitale</h2>
+            <div class="about-content">
+                <p style="font-size: 1.1rem; color: var(--text-light); margin-bottom: 30px;">
+                    Professionista digitale specializzato nell'analisi dati e nella trasformazione digitale aziendale. 
+                    Mi adatto rapidamente a contesti lavorativi diversi grazie alla mia capacità analitica e alla velocità di apprendimento. 
+                    Ho consolidato competenze in gestione operativa, business intelligence e tecnologie emergenti come l'Intelligenza Artificiale.
+                </p>
+                <p style="font-size: 1.1rem; color: var(--text-light);">
+                    Orientato al risultato, lavoro con precisione sia in autonomia che in team per raggiungere gli obiettivi 
+                    nei tempi stabiliti e secondo gli standard richiesti. La mia esperienza nella gestione del personale 
+                    ha rafforzato le mie capacità di leadership e coordinamento.
+                </p>
+            </div>
+
+            <div class="about-grid">
+                <div class="skill-card">
+                    <h3>📊 Data Analysis</h3>
+                    <p>Analisi avanzata di dati aziendali, reporting e business intelligence per decisioni strategiche tempestive</p>
+                </div>
+                <div class="skill-card">
+                    <h3>🤖 AI & Automation</h3>
+                    <p>Utilizzo professionale di strumenti AI (ChatGPT, Gemini) per ottimizzazione processi e trasformazione digitale</p>
+                </div>
+                <div class="skill-card">
+                    <h3>🔒 Cybersecurity</h3>
+                    <p>Certificazioni in sicurezza informatica (CISSP, CCSP) per protezione dati e infrastrutture cloud</p>
+                </div>
+                <div class="skill-card">
+                    <h3>📈 Digital Marketing</h3>
+                    <p>SEO, Ads, gestione professionale social media e indicizzazione per massimizzare la presenza online</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Experience Section -->
+    <section id="esperienza">
+        <div class="container">
+            <h2 class="section-title">Esperienza & Formazione</h2>
+            
+            <div class="timeline-wrapper">
+                <button class="timeline-nav prev" onclick="scrollTimeline(-1)">‹</button>
+                <button class="timeline-nav next" onclick="scrollTimeline(1)">›</button>
+                
+                <div class="timeline-container">
+                    <div class="timeline" id="timeline">
+                        <div class="timeline-item">
+                            <div class="timeline-content">
+                                <h3>Agent AM | DHL Express</h3>
+                                <span class="period">Ottobre 2022 - Febbraio 2025 | Malpensa</span>
+                                <ul>
+                                    <li>Gestione operativa merci e logistica con elevata precisione</li>
+                                    <li>Compilazione dati doganali e documentazione di trasporto</li>
+                                    <li>Coordinamento turni e gestione presenze operai</li>
+                                    <li>Utilizzo sistemi gestionali avanzati e tecnologie di tracciamento</li>
+                                    <li>Packaging professionale e movimentazione merci con muletto</li>
+                                </ul>
+                            </div>
+                        </div>
+
+                        <div class="timeline-item">
+                            <div class="timeline-content">
+                                <h3>Portalettere | Poste Italiane</h3>
+                                <span class="period">Ottobre 2021 - Febbraio 2022 | Chiusi (SI)</span>
+                                <ul>
+                                    <li>Consegna tempestiva di raccomandate, pacchi e corrispondenza</li>
+                                    <li>Pianificazione strategica di itinerari per ottimizzazione tempi</li>
+                                    <li>Gestione professionale della relazione con i clienti</li>
+                                    <li>Utilizzo efficace di dispositivi palmari per tracciamento</li>
+                                </ul>
+                            </div>
+                        </div>
+
+                        <div class="timeline-item">
+                            <div class="timeline-content">
+                                <h3>Caposquadra | M&D S.r.l.</h3>
+                                <span class="period">Marzo 2021 - Ottobre 2021 | Roma</span>
+                                <ul>
+                                    <li>Coordinamento team e gestione risorse umane</li>
+                                    <li>Supervisione operativa su progetti infrastrutturali</li>
+                                    <li>Organizzazione attrezzature e macchinari specializzati</li>
+                                    <li>Controllo qualità e rispetto standard di sicurezza</li>
+                                </ul>
+                            </div>
+                        </div>
+
+                        <div class="timeline-item">
+                            <div class="timeline-content">
+                                <h3>Diploma di Ragioneria</h3>
+                                <span class="period">2012 - 2017 | EINAUDI e Marconi, Chiusi (SI)</span>
+                                <ul>
+                                    <li>Formazione in finanza, amministrazione e marketing</li>
+                                    <li>Competenze contabili e gestionali</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <h3 style="text-align: center; color: var(--secondary-color); margin-top: 60px; margin-bottom: 30px; font-size: 2rem;">Certificazioni & Formazione Continua</h3>
+            
+            <div class="certifications">
+                <div class="cert-item">
+                    <h4>🔒 Cybersecurity & Cloud Computing</h4>
+                    <p>Certificazioni CISSP e CCSP</p>
+                </div>
+                <div class="cert-item">
+                    <h4>🤖 Generative AI Business Transformation</h4>
+                    <p>DHL Malpensa - Agosto 2024 (6 ore)</p>
+                </div>
+                <div class="cert-item">
+                    <h4>📊 Project Management</h4>
+                    <p>Formatemp - Dicembre 2024 (40 ore)</p>
+                </div>
+                <div class="cert-item">
+                    <h4>📈 Marketing con Salesforce</h4>
+                    <p>Formatemp - Dicembre 2024 (52 ore)</p>
+                </div>
+                <div class="cert-item">
+                    <h4>💼 Back Office Commerciale</h4>
+                    <p>Formatemp - Agosto 2025 (88 ore)</p>
+                </div>
+                <div class="cert-item">
+                    <h4>📊 Excel 365 Tools</h4>
+                    <p>DHL Malpensa - Agosto 2024 (9 ore)</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contatti">
+        <div class="container">
+            <h2 class="section-title">Contatti</h2>
+            <div class="contact-grid">
+                <div class="contact-card">
+                    <div class="contact-icon">📧</div>
+                    <h3>Email</h3>
+                    <a href="mailto:peter.de.magistris@gmail.com">peter.de.magistris@gmail.com</a>
+                </div>
+                <div class="contact-card">
+                    <div class="contact-icon">📱</div>
+                    <h3>Telefono</h3>
+                    <a href="tel:+393738355646">+39 373 835 5646</a>
+                </div>
+                <div class="contact-card">
+                    <div class="contact-icon">📍</div>
+                    <h3>Indirizzo</h3>
+                    <p style="color: var(--text-light);">Via Dell'Orto n. 25<br>53043 Chiusi (SI), Italia</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Map Section -->
+    <section id="posizione" style="background-color: var(--white);">
+        <div class="container">
+            <h2 class="section-title">Dove Trovarmi</h2>
+            <div class="map-container">
+                <div id="map"></div>
+            </div>
+        </div>
+    </section>
+
+    <script>
+        let currentIndex = 0;
+        const timeline = document.getElementById('timeline');
+        const items = document.querySelectorAll('.timeline-item');
+        const itemWidth = 440; // 400px width + 40px gap
+
+        function updateButtons() {
+            const prevBtn = document.querySelector('.timeline-nav.prev');
+            const nextBtn = document.querySelector('.timeline-nav.next');
+            
+            prevBtn.disabled = currentIndex === 0;
+            nextBtn.disabled = currentIndex >= items.length - Math.floor(timeline.parentElement.offsetWidth / itemWidth);
+        }
+
+        function scrollTimeline(direction) {
+            const maxIndex = items.length - Math.floor(timeline.parentElement.offsetWidth / itemWidth);
+            
+            currentIndex += direction;
+            currentIndex = Math.max(0, Math.min(currentIndex, maxIndex));
+            
+            const offset = -currentIndex * itemWidth;
+            timeline.style.transform = `translateX(${offset}px)`;
+            
+            updateButtons();
+        }
+
+        // Inizializza i pulsanti
+        updateButtons();
+
+        // Aggiorna quando si ridimensiona la finestra
+        window.addEventListener('resize', updateButtons);
+
+        // Inizializza la mappa su Chiusi, Siena
+        const map = L.map('map').setView([43.0156, 11.9489], 13);
+
+        // Aggiungi tile layer di OpenStreetMap
+        L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+            attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors',
+            maxZoom: 19
+        }).addTo(map);
+
+        // Aggiungi marker per la posizione
+        const marker = L.marker([43.0156, 11.9489]).addTo(map);
+        marker.bindPopup('<b>Peter De Magistris</b><br>Via Dell\'Orto n. 25<br>53043 Chiusi (SI)').openPopup();
+    </script>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <p>&copy; 2025 Peter De Magistris. Tutti i diritti riservati.</p>
+            <p style="margin-top: 10px; font-size: 0.85rem;">Professionista Digitale | Data Analyst | Business Intelligence</p>
+        </div>
+    </footer>
+</body>
+</html>
